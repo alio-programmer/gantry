@@ -1,0 +1,29 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "renderer-demo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev:ui"],
+      "port": 5173
+    },
+    {
+      "name": "website",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["Product Website/node_modules/vite/bin/vite.js", "Product Website", "--port", "5180", "--strictPort"],
+      "port": 5180
+    },
+    {
+      "name": "website-build",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["Product Website/node_modules/vite/bin/vite.js", "preview", "Product Website", "--port", "5181", "--strictPort"],
+      "port": 5181
+    },
+    {
+      "name": "website-worker",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["Product Website/node_modules/wrangler/bin/wrangler.js", "dev", "--config", "Product Website/wrangler.jsonc", "--ip", "127.0.0.1", "--port", "8788", "--persist-to", "Product Website/.wrangler/state"],
+      "port": 8788
+    }
+  ]
+}

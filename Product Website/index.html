@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#14150f" />
+    <meta name="color-scheme" content="dark" />
+    <meta
+      name="description"
+      content="Gantry is a small always-on-top Windows panel that starts, stops and opens your local Node dev servers with one click."
+    />
+    <link rel="icon" type="image/svg+xml" href="/gantry-favicon.svg" />
+    <link rel="preload" as="image" href="/images/panel/01-board-mixed-states.webp" fetchpriority="high" />
+    <title>Gantry — One click from idle to running</title>
+    <script>
+      // Motion is opt-in. Without this class (no script, or reduced motion) every element renders in
+      // its final state, so nothing waits on an animation to become visible.
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

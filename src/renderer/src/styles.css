@@ -1,0 +1,485 @@
+@import "tailwindcss";
+
+/* ──────────────────────────────────────────────────────────────────────────
+   GANTRY · design tokens
+   Charter: DESIGN.md. Anchor: a signal gantry and its departure board at night.
+   Components consume these tokens (directly or through the Tailwind aliases
+   below). No raw hex values outside this block. scripts/lib/brand.mjs reads
+   the hex tokens from :root, so icons and UI cannot drift apart.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  /* Surfaces: olive-black ballast, never #000 */
+  --bg-well: #0d0e09; /* recessed: fields, log surface */
+  --bg-canvas: #14150f; /* the panel */
+  --bg-surface: #1a1b13; /* lifted: reserved tonal step */
+  --bg-elevated: #21221a; /* overlays: menus, toasts, dialog */
+
+  /* Text: aged paper */
+  --text-primary: #f0e9d8;
+  --text-secondary: #b4b1a2;
+  --text-muted: #928f82;
+
+  /* The one accent: signal amber */
+  --accent-primary: #efb45a;
+  --accent-hover: #f7c36e;
+  --accent-fg: #1c1407;
+
+  /* Semantic state, muted to the palette's temperature */
+  --state-live: #9ccb8b;
+  --state-fault: #e8836a;
+  --state-idle: #6f6d62; /* non-text: unlit lamp */
+
+  /* Rules and washes */
+  --border-subtle: rgb(240 233 216 / 0.11);
+  --border-strong: rgb(240 233 216 / 0.2);
+  --wash-hover: rgb(240 233 216 / 0.05);
+  --wash-active: rgb(240 233 216 / 0.09);
+  --scrim: rgb(8 9 6 / 0.66);
+
+  /* Type roles */
+  --type-display: "Barlow Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
+  --type-ui: "Atkinson Hyperlegible Next Variable", "Segoe UI Variable Text", "Segoe UI", system-ui,
+    sans-serif;
+  --type-mono: "Atkinson Hyperlegible Mono Variable", "Cascadia Mono", Consolas, monospace;
+}
+
+/* Guardrail: the default Tailwind palette, radii and shadows are removed, so a
+   stray `bg-slate-900` or `rounded-xl shadow-md` simply does not compile. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+}
+
+@theme inline {
+  --color-well: var(--bg-well);
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-fg: var(--text-primary);
+  --color-fg-2: var(--text-secondary);
+  --color-fg-3: var(--text-muted);
+  --color-accent: var(--accent-primary);
+  --color-accent-hi: var(--accent-hover);
+  --color-accent-ink: var(--accent-fg);
+  --color-live: var(--state-live);
+  --color-fault: var(--state-fault);
+  --color-idle: var(--state-idle);
+  --color-rule: var(--border-subtle);
+  --color-rule-strong: var(--border-strong);
+  --color-wash: var(--wash-hover);
+  --color-wash-strong: var(--wash-active);
+  --font-sans: var(--type-ui);
+  --font-display: var(--type-display);
+  --font-mono: var(--type-mono);
+}
+
+@theme static {
+  --radius-shell: 4px;
+  --radius-pop: 3px;
+  --radius-ctl: 2px;
+  --spacing-gutter: 14px;
+  --spacing-rail: 60px;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    background: transparent;
+  }
+
+  body {
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+    color: var(--text-primary);
+    font-family: var(--type-ui);
+    font-size: 12px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  input,
+  select,
+  textarea {
+    user-select: text;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: default;
+  }
+
+  ::selection {
+    background: var(--accent-primary);
+    color: var(--accent-fg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 1px;
+    border-radius: var(--radius-ctl);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: 0;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--border-strong);
+  }
+}
+
+@layer components {
+  .app-drag {
+    -webkit-app-region: drag;
+  }
+
+  .app-no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  /* Hairline Architectural: one 1px rule, tight radius, flat fill. The single
+     shadow is the documented exception: the panel is a transparent OS window
+     floating over arbitrary desktop content. It is sized to stay inside the 6px
+     transparent margin so it never clips into a hard edge. */
+  .panel-shell {
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-shell);
+    background: var(--bg-canvas);
+    box-shadow: 0 1px 5px rgb(6 7 4 / 0.55);
+  }
+
+  .demo-stage {
+    background: var(--bg-well);
+  }
+
+  /* ── Type roles ─────────────────────────────────────────────────────── */
+  .t-wordmark {
+    font-family: var(--type-display);
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .t-numeral {
+    font-family: var(--type-display);
+    font-weight: 600;
+    font-size: 25px;
+    line-height: 1;
+    letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .t-count {
+    font-family: var(--type-display);
+    font-weight: 600;
+    font-size: 22px;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .t-name {
+    font-family: var(--type-display);
+    font-weight: 600;
+    font-size: 17.5px;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+  }
+
+  .t-title {
+    font-family: var(--type-display);
+    font-weight: 600;
+    font-size: 19px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  .t-status {
+    font-family: var(--type-display);
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .t-micro {
+    font-family: var(--type-display);
+    font-weight: 600;
+    font-size: 10.5px;
+    line-height: 1.2;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .t-data {
+    font-family: var(--type-display);
+    font-weight: 500;
+    font-size: 12px;
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ── Controls ───────────────────────────────────────────────────────── */
+  .btn-primary {
+    background: var(--accent-primary);
+    color: var(--accent-fg);
+    border: 1px solid var(--accent-primary);
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease,
+      transform 90ms ease;
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .btn-primary:active:not(:disabled) {
+    transform: translateY(0.5px);
+  }
+
+  .btn-primary:disabled {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: var(--border-strong);
+  }
+
+  .btn-danger {
+    color: var(--state-fault);
+    border: 1px solid color-mix(in srgb, var(--state-fault) 42%, transparent);
+    background: transparent;
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
+
+  .btn-danger:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--state-fault) 10%, transparent);
+    border-color: var(--state-fault);
+  }
+
+  .field {
+    height: 34px;
+    width: 100%;
+    border-radius: var(--radius-ctl);
+    border: 1px solid var(--border-subtle);
+    background: var(--bg-well);
+    padding: 0 10px;
+    color: var(--text-primary);
+    font-size: 12px;
+    line-height: 1;
+    transition: border-color 120ms ease;
+  }
+
+  .field::placeholder {
+    color: var(--text-muted);
+  }
+
+  .field:hover:not(:disabled) {
+    border-color: var(--border-strong);
+  }
+
+  /* Focus is a double rule, not a glow. */
+  .field:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 0 1px var(--accent-primary);
+  }
+
+  .field:disabled {
+    opacity: 0.55;
+  }
+
+  select.field {
+    appearance: none;
+    padding-right: 26px;
+  }
+
+  /* Rectangular rocker, not a pill: a lever, per the anchor. */
+  .switch {
+    position: relative;
+    display: inline-block;
+    flex-shrink: 0;
+    width: 32px;
+    height: 16px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-ctl);
+    background: var(--bg-well);
+    transition:
+      background-color 120ms ease,
+      border-color 120ms ease;
+  }
+
+  .switch::after {
+    content: "";
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 10px;
+    height: 10px;
+    border-radius: 1px;
+    background: var(--text-secondary);
+    transition:
+      transform 120ms ease,
+      background-color 120ms ease;
+  }
+
+  .switch[data-on="true"] {
+    border-color: var(--accent-primary);
+    background: var(--accent-primary);
+  }
+
+  .switch[data-on="true"]::after {
+    background: var(--accent-fg);
+    transform: translateX(16px);
+  }
+
+  /* ── State lamps ────────────────────────────────────────────────────── */
+  /* Starting: a signal lamp flashing at caution, not a gradient sweep. */
+  .lamp-pulse {
+    animation: lamp-pulse 1.4s ease-in-out infinite;
+  }
+
+  .status-ring::after {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 999px;
+    border: 1px solid color-mix(in srgb, var(--accent-primary) 55%, transparent);
+    animation: status-ring 1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  }
+
+  /* Ready: the port numeral flips like a split-flap character. */
+  .flap {
+    animation: flap 300ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    transform-origin: 50% 60%;
+  }
+
+  .toast-enter {
+    animation: toast-in 160ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sheet-enter {
+    animation: sheet-in 150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .menu-enter {
+    animation: menu-in 100ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .log-surface {
+    background: var(--bg-well);
+  }
+}
+
+@keyframes lamp-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.38;
+  }
+}
+
+@keyframes status-ring {
+  0% {
+    transform: scale(0.68);
+    opacity: 0.85;
+  }
+  70%,
+  100% {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+
+@keyframes flap {
+  0% {
+    transform: perspective(160px) rotateX(-88deg);
+    opacity: 0.2;
+  }
+  100% {
+    transform: perspective(160px) rotateX(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

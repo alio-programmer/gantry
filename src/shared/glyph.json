@@ -1,0 +1,14 @@
+{
+  "name": "Gantry mark",
+  "note": "Single source of truth for the logo geometry. Consumed by the React <Mark/> and by scripts/generate-icons.mjs. 100-unit grid; bounds are the visible extent, centred on (50,50). A squared G cut like a split-flap departure-board character (hairline slot through the left post), with the crossbar as the lit amber lamp. Parts flagged 'split' replace the part flagged 'solid' when the mark is large enough for the slot to be visible. Same-colour parts overlap by one unit on purpose so anti-aliased SVG joints leave no seams; the lamp is painted last, over the post it meets.",
+  "bounds": { "x": 14, "y": 12, "w": 72, "h": 76 },
+  "frame": [
+    { "part": "top", "x": 14, "y": 12, "w": 72, "h": 16 },
+    { "part": "bottom", "x": 14, "y": 72, "w": 72, "h": 16 },
+    { "part": "post-right", "x": 71, "y": 63, "w": 15, "h": 10 },
+    { "part": "post", "x": 14, "y": 27, "w": 15, "h": 46, "solid": true },
+    { "part": "post-upper", "x": 14, "y": 27, "w": 15, "h": 21.8, "split": true },
+    { "part": "post-lower", "x": 14, "y": 51.2, "w": 15, "h": 21.8, "split": true }
+  ],
+  "lamp": { "x": 46, "y": 50, "w": 40, "h": 14 }
+}

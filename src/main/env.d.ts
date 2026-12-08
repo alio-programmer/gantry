@@ -1,0 +1,11 @@
+/// <reference types="electron-vite/node" />
+
+declare module '*?asset' {
+  const src: string
+  export default src
+}
+
+declare module '*.png' {
+  const src: string
+  export default src
+}

@@ -1,0 +1,41 @@
+/*
+ * Gantry design tokens for the website.
+ * Copied unchanged from the :root block of src/renderer/src/styles.css on 2026-11-28.
+ * That file is the source of truth: if they differ, copy it again.
+ * The product is dark only. See ../03-brand.md before adding any light surface.
+ */
+:root {
+  /* Surfaces: olive-black ballast, never #000 */
+  --bg-well: #0d0e09; /* recessed: fields, log surface */
+  --bg-canvas: #14150f; /* the panel */
+  --bg-surface: #1a1b13; /* lifted: reserved tonal step */
+  --bg-elevated: #21221a; /* overlays: menus, toasts, dialog */
+
+  /* Text: aged paper */
+  --text-primary: #f0e9d8;
+  --text-secondary: #b4b1a2;
+  --text-muted: #928f82;
+
+  /* The one accent: signal amber */
+  --accent-primary: #efb45a;
+  --accent-hover: #f7c36e;
+  --accent-fg: #1c1407;
+
+  /* Semantic state, muted to the palette's temperature */
+  --state-live: #9ccb8b;
+  --state-fault: #e8836a;
+  --state-idle: #6f6d62; /* non-text: unlit lamp */
+
+  /* Rules and washes */
+  --border-subtle: rgb(240 233 216 / 0.11);
+  --border-strong: rgb(240 233 216 / 0.2);
+  --wash-hover: rgb(240 233 216 / 0.05);
+  --wash-active: rgb(240 233 216 / 0.09);
+  --scrim: rgb(8 9 6 / 0.66);
+
+  /* Type roles */
+  --type-display: "Barlow Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
+  --type-ui: "Atkinson Hyperlegible Next Variable", "Segoe UI Variable Text", "Segoe UI", system-ui,
+    sans-serif;
+  --type-mono: "Atkinson Hyperlegible Mono Variable", "Cascadia Mono", Consolas, monospace;
+}

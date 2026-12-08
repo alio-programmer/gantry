@@ -1,0 +1,4 @@
+
+        <desktop:Extension Category="windows.startupTask" Executable="app\Gantry.exe" EntryPoint="Windows.FullTrustApplication">
+          <desktop:StartupTask TaskId="GantryStartup" Enabled="false" DisplayName="Gantry" />
+        </desktop:Extension>

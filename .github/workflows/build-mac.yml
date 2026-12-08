@@ -1,0 +1,53 @@
+# Builds Gantry's macOS disk image on a GitHub-hosted Mac, because Apple's packaging tools only
+# run on macOS. Start it from the Actions tab (Build macOS app > Run workflow), or push a tag such
+# as v0.2.0. The .dmg is attached to the run under Artifacts.
+#
+# It also runs the type check and the test suite on macOS, which is the only place the Mac code
+# paths (login-shell PATH, process-group stop) are exercised for real.
+#
+# Signing secrets are optional. Without them the app is ad-hoc signed and macOS asks each person
+# to approve it once (README, "macOS"). With a paid Apple Developer ID, add these repository
+# secrets to sign and notarize: MAC_CERTIFICATE_P12_BASE64, MAC_CERTIFICATE_PASSWORD, APPLE_ID,
+# APPLE_APP_SPECIFIC_PASSWORD, APPLE_TEAM_ID.
+name: Build macOS app
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm run typecheck
+
+      - run: npm test
+
+      - name: Build the disk image
+        run: npm run dist:mac
+        env:
+          CSC_LINK: ${{ secrets.MAC_CERTIFICATE_P12_BASE64 }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTIFICATE_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gantry-mac
+          path: dist/mac/*.dmg
+          if-no-files-found: error

@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-24T09:18:36.610+05:30",
+  "title": "Design System: Starter",
+  "extensions": {
+    "colorMeta": {
+      "warm-ink": {
+        "role": "neutral",
+        "displayName": "Warm Ink",
+        "canonical": "#10110c",
+        "tonalRamp": [
+          "#050604",
+          "#0a0b07",
+          "#10110c",
+          "#181a13",
+          "#23251b",
+          "#333528",
+          "#4a4c3d",
+          "#6b6d5c"
+        ]
+      },
+      "deep-olive": {
+        "role": "neutral",
+        "displayName": "Deep Olive",
+        "canonical": "#171811",
+        "tonalRamp": [
+          "#070804",
+          "#0e0f09",
+          "#171811",
+          "#20221a",
+          "#2b2d22",
+          "#3a3c2e",
+          "#505243",
+          "#6f7160"
+        ]
+      },
+      "lifted-olive": {
+        "role": "neutral",
+        "displayName": "Lifted Olive",
+        "canonical": "#1d1e16",
+        "tonalRamp": [
+          "#0a0b06",
+          "#12130d",
+          "#1d1e16",
+          "#282a1f",
+          "#35372a",
+          "#46483a",
+          "#5d5f4f",
+          "#7c7e6d"
+        ]
+      },
+      "bone-paper": {
+        "role": "neutral",
+        "displayName": "Bone Paper",
+        "canonical": "#f0e9d8",
+        "tonalRamp": [
+          "#3b392f",
+          "#575446",
+          "#777360",
+          "#9c977f",
+          "#c2bca4",
+          "#e0d9c6",
+          "#f0e9d8",
+          "#fbf7ed"
+        ]
+      },
+      "weathered-stone": {
+        "role": "neutral",
+        "displayName": "Weathered Stone",
+        "canonical": "#a8a596",
+        "tonalRamp": [
+          "#2b2a23",
+          "#434238",
+          "#5c5a4d",
+          "#767362",
+          "#8f8b79",
+          "#a8a596",
+          "#c2beb0",
+          "#dcd8cb"
+        ]
+      },
+      "dust": {
+        "role": "neutral",
+        "displayName": "Dust",
+        "canonical": "#8b897c",
+        "tonalRamp": [
+          "#23221c",
+          "#393830",
+          "#4f4e42",
+          "#656357",
+          "#79776a",
+          "#8b897c",
+          "#a3a193",
+          "#c0beaf"
+        ]
+      },
+      "platform-amber": {
+        "role": "primary",
+        "displayName": "Platform Amber",
+        "canonical": "#efb45a",
+        "tonalRamp": [
+          "#2b1b06",
+          "#4b300c",
+          "#6d4712",
+          "#8f5d18",
+          "#b97823",
+          "#dd952f",
+          "#efb45a",
+          "#f7d59d"
+        ]
+      },
+      "amber-light": {
+        "role": "primary",
+        "displayName": "Amber Light",
+        "canonical": "#f6c06c",
+        "tonalRamp": [
+          "#2e1c06",
+          "#513010",
+          "#764717",
+          "#9b5e1f",
+          "#c07a2b",
+          "#dda043",
+          "#f6c06c",
+          "#fbe1b7"
+        ]
+      },
+      "amber-muted": {
+        "role": "primary",
+        "displayName": "Amber Muted",
+        "canonical": "#8f7a4f",
+        "tonalRamp": [
+          "#211b0f",
+          "#352b17",
+          "#4b3d20",
+          "#61502a",
+          "#776336",
+          "#8f7a4f",
+          "#ad9a70",
+          "#cbbb97"
+        ]
+      },
+      "signal-sage": {
+        "role": "secondary",
+        "displayName": "Signal Sage",
+        "canonical": "#9ccb8b",
+        "tonalRamp": [
+          "#16200f",
+          "#253316",
+          "#354722",
+          "#465b2e",
+          "#5a723d",
+          "#739253",
+          "#9ccb8b",
+          "#cde8c2"
+        ]
+      },
+      "halted-rust": {
+        "role": "tertiary",
+        "displayName": "Halted Rust",
+        "canonical": "#e07a5f",
+        "tonalRamp": [
+          "#2b100a",
+          "#481b11",
+          "#672719",
+          "#852f1e",
+          "#a73c27",
+          "#c9563f",
+          "#e07a5f",
+          "#f0b7a8"
+        ]
+      },
+      "hairline-bone": {
+        "role": "neutral",
+        "displayName": "Hairline Bone",
+        "canonical": "#f0e9d81a",
+        "tonalRamp": [
+          "#f0e9d808",
+          "#f0e9d810",
+          "#f0e9d81a",
+          "#f0e9d824",
+          "#f0e9d82e",
+          "#f0e9d840",
+          "#f0e9d866",
+          "#f0e9d899"
+        ]
+      },
+      "strong-hairline": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "#f0e9d82e",
+        "tonalRamp": [
+          "#f0e9d80c",
+          "#f0e9d818",
+          "#f0e9d82e",
+          "#f0e9d840",
+          "#f0e9d854",
+          "#f0e9d86e",
+          "#f0e9d890",
+          "#f0e9d8b8"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The identity in the header and collapsed pill; uppercase, tracked, never a marketing headline."
+      },
+      "project-title": {
+        "displayName": "Project Title",
+        "purpose": "The primary row label; 13.5px Segoe UI, one line, truncating."
+      },
+      "sheet-title": {
+        "displayName": "Sheet Title",
+        "purpose": "The title inside a back-navigable view header (Add project, Settings, Logs)."
+      },
+      "control-label": {
+        "displayName": "Control Label",
+        "purpose": "Settings row labels and toggle titles; 12px, between body and the project title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Settings descriptions, empty-state copy, and explanatory text."
+      },
+      "micro-label": {
+        "displayName": "Micro Label",
+        "purpose": "Column headers, section labels, and the live fraction; Bahnschrift uppercase at 0.2em."
+      },
+      "data": {
+        "displayName": "Data",
+        "purpose": "Ports, durations, and counts; tabular numerals so values stay aligned as they change."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Literal commands and log output only."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shell-float",
+        "value": "0 18px 48px rgba(0,0,0,0.62), 0 2px 10px rgba(0,0,0,0.4), inset 0 1px 0 rgba(240,233,216,0.055)",
+        "purpose": "The always-on-top panel shell only."
+      },
+      {
+        "name": "toast-lift",
+        "value": "0 12px 30px rgba(0,0,0,0.5)",
+        "purpose": "Transient status above the list."
+      },
+      {
+        "name": "menu-lift",
+        "value": "0 16px 38px rgba(0,0,0,0.55)",
+        "purpose": "The row action menu."
+      },
+      {
+        "name": "dialog-lift",
+        "value": "0 20px 50px rgba(0,0,0,0.65)",
+        "purpose": "The remove confirmation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.22, 1, 0.36, 1)",
+        "purpose": "Default arrival motion for panels, toasts, menus, and rings."
+      },
+      {
+        "name": "state-transition",
+        "value": "150ms ease",
+        "purpose": "Color and surface shifts on controls and rows."
+      },
+      {
+        "name": "service-sweep",
+        "value": "1.35s linear infinite",
+        "purpose": "The amber sweep on a starting project's service segment."
+      },
+      {
+        "name": "status-ring",
+        "value": "1.7s cubic-bezier(0.22, 1, 0.36, 1) infinite",
+        "purpose": "The starting LED ring; stops when the server is live."
+      },
+      {
+        "name": "ready-flash",
+        "value": "900ms cubic-bezier(0.22, 1, 0.36, 1) both",
+        "purpose": "One readiness pulse around the port chip after the port answers."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single amber action in a view: Add project or Save changes.",
+      "html": "<button class=\"ds-btn-primary\">Add project</button>",
+      "css": ".ds-btn-primary { height: 32px; padding: 0 14px; border-radius: 7px; border: 1px solid #ffd18a; background: var(--color-amber); color: #1d1508; font: 600 11.5px/1 'Segoe UI Variable Text', 'Segoe UI', sans-serif; letter-spacing: 0.01em; box-shadow: inset 0 1px 0 rgba(255,255,255,0.22), 0 6px 18px rgba(240,180,88,0.12); cursor: pointer; transition: background-color 140ms ease, transform 100ms ease, box-shadow 140ms ease; } .ds-btn-primary:hover { background: #f6c06c; } .ds-btn-primary:active { transform: translateY(0.5px); box-shadow: none; } .ds-btn-primary:focus-visible { outline: 1.5px solid var(--color-amber); outline-offset: 2px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Quiet secondary actions such as Copy, Clear, Cancel, and Start/Stop all.",
+      "html": "<button class=\"ds-btn-ghost\">Cancel</button>",
+      "css": ".ds-btn-ghost { height: 30px; padding: 0 10px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: var(--color-stone); font: 500 11.5px/1 'Segoe UI Variable Text', 'Segoe UI', sans-serif; cursor: pointer; transition: background-color 140ms ease, color 140ms ease; } .ds-btn-ghost:hover { background: rgba(240,233,216,0.055); color: var(--color-bone); } .ds-btn-ghost:focus-visible { outline: 1.5px solid var(--color-amber); outline-offset: 2px; }"
+    },
+    {
+      "name": "Start / Stop Control",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "The primary row action: a filled play triangle for a stopped project, a filled square for an active one.",
+      "html": "<button class=\"ds-btn-stop\" aria-label=\"Stop Bug Board\"><span class=\"ds-stop-square\"></span></button>",
+      "css": ".ds-btn-stop { width: 27px; height: 26px; border: 1px solid var(--color-line); border-radius: 6px; background: rgba(240,233,216,0.025); color: var(--color-stone); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease; } .ds-btn-stop:hover { color: var(--color-rust); border-color: var(--color-line-strong); background: rgba(224,122,95,0.06); } .ds-btn-stop:focus-visible { outline: 1.5px solid var(--color-amber); outline-offset: 2px; } .ds-stop-square { width: 10px; height: 10px; border-radius: 1px; background: currentColor; }"
+    },
+    {
+      "name": "Input Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "A compact field with a Bahnschrift label and an amber focus halo.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-label\">Project folder</span><input class=\"ds-input\" value=\"D:\\Projects\\my-app\" spellcheck=\"false\" /></label>",
+      "css": ".ds-field { display: grid; gap: 6px; font-family: 'Segoe UI Variable Text', 'Segoe UI', sans-serif; } .ds-field-label { color: var(--color-stone); font-family: var(--font-din); font-size: 9px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; } .ds-input { height: 34px; border: 1px solid var(--color-line); border-radius: 7px; background: rgba(12,13,9,0.52); padding: 0 10px; color: var(--color-bone); font: 400 11px/1 'Cascadia Mono', Consolas, monospace; outline: none; transition: border-color 140ms ease, box-shadow 140ms ease, background-color 140ms ease; } .ds-input:hover { border-color: var(--color-line-strong); } .ds-input:focus { border-color: rgba(239,180,90,0.62); box-shadow: 0 0 0 3px rgba(239,180,90,0.1); background: rgba(12,13,9,0.72); }"
+    },
+    {
+      "name": "Live Port Badge",
+      "kind": "chip",
+      "refersTo": "port-chip-live",
+      "description": "The only door into a running project; actionable only after its port answers.",
+      "html": "<button class=\"ds-port-live\"><span>:3000</span><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></button>",
+      "css": ".ds-port-live { height: 24px; display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border: 1px solid rgba(239,180,90,0.3); border-radius: 5px; background: rgba(239,180,90,0.07); color: var(--color-amber); font-family: var(--font-din); font-size: 10.5px; font-weight: 500; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; } .ds-port-live:hover { border-color: rgba(239,180,90,0.55); background: rgba(239,180,90,0.13); } .ds-port-live:focus-visible { outline: 1.5px solid var(--color-amber); outline-offset: 2px; }"
+    },
+    {
+      "name": "Switch",
+      "kind": "custom",
+      "description": "A 32×18 toggle used for panel and launch preferences.",
+      "html": "<button class=\"ds-switch\" role=\"switch\" aria-checked=\"true\" aria-label=\"Open the browser when ready\"><span></span></button>",
+      "css": ".ds-switch { position: relative; width: 32px; height: 18px; padding: 0; border: 1px solid var(--color-amber); border-radius: 999px; background: var(--color-amber); cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease; } .ds-switch span { position: absolute; top: 2px; left: 17px; width: 12px; height: 12px; border-radius: 999px; background: #1d1508; transition: left 150ms ease, background-color 150ms ease; } .ds-switch[aria-checked=false] { background: rgba(240,233,216,0.055); border-color: var(--color-line-strong); } .ds-switch[aria-checked=false] span { left: 3px; background: var(--color-stone); } .ds-switch:focus-visible { outline: 1.5px solid var(--color-amber); outline-offset: 2px; }"
+    },
+    {
+      "name": "Project Row",
+      "kind": "custom",
+      "description": "A flat board row: state LED, project identity, path, live port, and a compact action cluster.",
+      "html": "<div class=\"ds-row\"><span class=\"ds-led ds-led-running\"></span><div class=\"ds-row-main\"><div class=\"ds-row-title\">Bug Board</div><div class=\"ds-row-status\">Running · 12m</div><div class=\"ds-row-path\">D:\\OpenCode Projects\\Bug Board</div></div><div class=\"ds-row-side\"><button class=\"ds-port-live\"><span>:3000</span><svg width=\"11\" height=\"11\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></button><button class=\"ds-btn-stop\" aria-label=\"Stop Bug Board\"><span class=\"ds-stop-square\"></span></button></div></div>",
+      "css": ".ds-row { display: flex; align-items: flex-start; gap: 10px; min-height: 74px; padding: 10px 14px; border-bottom: 1px solid rgba(240,233,216,0.10); color: var(--color-bone); font-family: 'Segoe UI Variable Text', 'Segoe UI', sans-serif; transition: background-color 150ms ease; } .ds-row:hover { background: rgba(240,233,216,0.025); } .ds-led { width: 7px; height: 7px; margin-top: 6px; border-radius: 999px; flex: 0 0 auto; } .ds-led-running { background: var(--color-sage); box-shadow: 0 0 0 3px rgba(156,203,139,0.08); } .ds-row-main { flex: 1; min-width: 0; } .ds-row-title { font-size: 13.5px; font-weight: 500; line-height: 1.35; letter-spacing: -0.01em; } .ds-row-status { margin-top: 3px; color: var(--color-sage); font-size: 10.5px; line-height: 1.4; } .ds-row-path { margin-top: 4px; overflow: hidden; color: rgba(168,165,150,0.8); font-size: 10px; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; } .ds-row-side { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }"
+    },
+    {
+      "name": "Service Line",
+      "kind": "custom",
+      "refersTo": "service-line-live",
+      "description": "The signature status rail: one segment per project, visible in collapsed and expanded states.",
+      "html": "<div class=\"ds-service-line\" aria-hidden=\"true\"><span class=\"ds-seg ds-seg-live\"></span><span class=\"ds-seg ds-seg-starting\"></span><span class=\"ds-seg ds-seg-idle\"></span><span class=\"ds-seg ds-seg-error\"></span></div>",
+      "css": ".ds-service-line { display: flex; align-items: stretch; gap: 2px; height: 3px; overflow: hidden; border-radius: 999px; } .ds-seg { flex: 1; min-width: 3px; border-radius: 999px; } .ds-seg-live { background: var(--color-sage); } .ds-seg-idle { background: rgba(240,233,216,0.10); } .ds-seg-error { background: rgba(224,122,95,0.8); } .ds-seg-starting { background: linear-gradient(90deg, rgba(239,180,90,0.2) 0%, #efb45a 42%, #ffd79a 50%, #efb45a 58%, rgba(239,180,90,0.2) 100%); background-size: 220% 100%; animation: ds-seg-sweep 1.35s linear infinite; } @keyframes ds-seg-sweep { from { background-position: 180% 0; } to { background-position: -80% 0; } }"
+    },
+    {
+      "name": "Readiness Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "A compact transient confirmation above the footer; readiness includes Open.",
+      "html": "<div class=\"ds-toast\"><svg class=\"ds-toast-check\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg><div class=\"ds-toast-copy\"><div class=\"ds-toast-message\">Bug Board is live</div><div class=\"ds-toast-detail\">http://localhost:3000</div></div><button class=\"ds-toast-action\">Open <svg width=\"9\" height=\"9\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M7 17 17 7\"/><path d=\"M7 7h10v10\"/></svg></button><button class=\"ds-toast-close\" aria-label=\"Dismiss\"><svg width=\"10.5\" height=\"10.5\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/></svg></button></div>",
+      "css": ".ds-toast { display: flex; align-items: flex-start; gap: 8px; padding: 6px 8px; border: 1px solid var(--color-line-strong); border-radius: 8px; background: #1d1e16; box-shadow: 0 12px 30px rgba(0,0,0,0.5); color: var(--color-bone); font-family: 'Segoe UI Variable Text', 'Segoe UI', sans-serif; } .ds-toast-check { flex: 0 0 auto; margin-top: 2px; color: var(--color-sage); } .ds-toast-copy { flex: 1; min-width: 0; padding-top: 1px; } .ds-toast-message { overflow: hidden; font-size: 11px; font-weight: 500; line-height: 1.35; text-overflow: ellipsis; white-space: nowrap; } .ds-toast-detail { margin-top: 2px; color: var(--color-stone); font-size: 9.5px; line-height: 1.4; } .ds-toast-action { height: 20px; display: inline-flex; align-items: center; gap: 4px; padding: 0 6px; border: 1px solid rgba(239,180,90,0.25); border-radius: 4px; background: transparent; color: var(--color-amber); font: 500 9.5px/1 'Segoe UI Variable Text', 'Segoe UI', sans-serif; cursor: pointer; } .ds-toast-close { width: 20px; height: 20px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 4px; background: transparent; color: var(--color-stone); cursor: pointer; }"
+    },
+    {
+      "name": "Settings Toggle Row",
+      "kind": "custom",
+      "description": "A full-row toggle: the 32x18 track is visual; the whole row is the switch target.",
+      "html": "<button class=\"ds-toggle-row\" role=\"switch\" aria-checked=\"true\"><span class=\"ds-toggle-copy\"><span class=\"ds-toggle-title\">Launch at login</span><span class=\"ds-toggle-desc\">Start Starter with Windows.</span></span><span class=\"ds-switch-track\"><span class=\"ds-switch-thumb\"></span></span></button>",
+      "css": ".ds-toggle-row { display: flex; width: 100%; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 12px 0; border: 0; background: transparent; color: var(--color-bone); text-align: left; font-family: 'Segoe UI Variable Text', 'Segoe UI', sans-serif; cursor: pointer; } .ds-toggle-copy { display: grid; gap: 2px; min-width: 0; } .ds-toggle-title { font-size: 12px; font-weight: 500; line-height: 1.3; } .ds-toggle-desc { color: var(--color-stone); font-size: 10.5px; line-height: 1.5; } .ds-switch-track { position: relative; width: 32px; height: 18px; flex: 0 0 auto; border: 1px solid var(--color-amber); border-radius: 999px; background: var(--color-amber); } .ds-switch-thumb { position: absolute; top: 2px; left: 17px; width: 12px; height: 12px; border-radius: 999px; background: #1d1508; } .ds-toggle-row[aria-checked=false] .ds-switch-track { border-color: var(--color-line-strong); background: rgba(240,233,216,0.055); } .ds-toggle-row[aria-checked=false] .ds-switch-thumb { left: 3px; background: var(--color-stone); } .ds-toggle-row:focus-visible { outline: 1.5px solid var(--color-amber); outline-offset: 2px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Platform",
+    "overview": "Starter is a compact departure board for the servers on one developer's machine. It is used in short bursts during a working session, over a dark desktop, often while another window has focus. The system is quiet at rest, precise in its alignment, and explicit about state; the closest physical reference is a small instrument or a station information board rather than a dashboard. The world enters through type, palette, density, and one signature move: a segmented service line at the panel's top edge. Every project owns one segment, so the state of the whole board is legible before a single row is read. Standard controls and familiar rows carry the work; the board language never turns into a terminal costume or a skeuomorphic control panel. The glass is functional: the panel floats over the desktop and needs a slight translucency and a deep, offset shadow. It is not used as decoration on nested surfaces; menus, toasts, and storage readouts are opaque lifted olive surfaces inside the shell.",
+    "keyCharacteristics": [
+      "Warm ink glass shell, 16px corner, 1px bone hairline, deep offset shadow.",
+      "DIN-style data voice (Bahnschrift) against a restrained Windows UI voice (Segoe UI).",
+      "Semantic state color: amber for starting/links, sage for live, rust for failure.",
+      "Rows aligned as a board, not stacked as cards; one hairline system throughout.",
+      "A 2×2 board mark with exactly one amber cell.",
+      "The service line is the signature: one segment per project, always visible when collapsed."
+    ],
+    "rules": [
+      {
+        "name": "The One Signal Rule",
+        "body": "Amber is used for action, focus, and starting. If a link is not available, the port chip loses its amber and its arrow. There is no second decorative accent.",
+        "section": "colors"
+      },
+      {
+        "name": "The Live Means Live Rule",
+        "body": "Sage appears only after the configured port answers. Starting is amber, stopping is muted amber, stopped is a hollow bone outline, and failure is rust.",
+        "section": "colors"
+      },
+      {
+        "name": "The Port Is the Door Rule",
+        "body": "The port chip is the only project link. It becomes actionable exactly when the server is reachable; before that it is a readout, not a disabled-looking button pretending to be a link.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Structure comes from 1px bone lines, consistent 14px gutters, and whitespace. Rows are not cards, and a nested card is a failure of hierarchy.",
+        "section": "layout"
+      },
+      {
+        "name": "The Two Voices Rule",
+        "body": "Bahnschrift sets the wordmark, micro-labels, ports, and counts. Segoe UI sets every sentence, control, and status word. Monospace is reserved for literal command output. A monospace label is a costume.",
+        "section": "typography"
+      },
+      {
+        "name": "The Small Is Still Readable Rule",
+        "body": "No informational text falls below 9px. Tiny uppercase labels are permitted for structure, but they must meet 4.5:1 contrast and must not carry the only copy of an instruction.",
+        "section": "typography"
+      },
+      {
+        "name": "The Quiet Glass Rule",
+        "body": "Glass is the shell's physical condition, not a texture to repeat. There is no glass inside glass, and no blur on rows, menus, toasts, or form fields.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Flat Row Rule",
+        "body": "Rows and buttons are flat at rest. Depth is reserved for the floating shell and the layers that genuinely leave it.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do use Bahnschrift for ports, durations, counts, wordmarks, and uppercase micro-labels; use Segoe UI for every sentence and control label.",
+      "Do convey state with a word, a shape, and a color together. Running must say Running; an error must say what failed.",
+      "Do let amber do real jobs: actionable ports, primary actions, focus, and the starting state.",
+      "Do keep the panel on a 14px gutter and use 1px hairlines to divide rows; let the empty space around a short list breathe.",
+      "Do keep the service line visible in both expanded and collapsed states.",
+      "Do make the port chip actionable only when the project is reachable.",
+      "Do keep secondary text at or above 4.5:1 on the shell; Dust is the floor, not a suggestion.",
+      "Do make the full settings row the toggle target; the 32×18 track is the visual, not the hit area."
+    ],
+    "donts": [
+      "Don't introduce card stacks, nested cards, colored side borders, gradient text, or decorative status glows.",
+      "Don't use sage for anything other than a live server, or rust for anything other than a failure.",
+      "Don't use glass on nested surfaces or add blur to rows, fields, menus, or toasts.",
+      "Don't use monospace for prose, labels, or thematic technical copy; reserve it for commands and logs.",
+      "Don't use emoji or Unicode glyphs as icons; use the drawn icon set or the 2×2 board mark.",
+      "Don't make the port chip look clickable while the project is stopped, starting, or failed.",
+      "Don't let a toast, menu, or modal grow wider than the 360px panel's inner rhythm.",
+      "Don't turn the brand mark into a multi-colour logo; one amber cell is the whole identity."
+    ]
+  }
+}

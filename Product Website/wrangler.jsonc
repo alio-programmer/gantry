@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  // Deployed at https://gantry.<account-subdomain>.workers.dev
+  "name": "gantry",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  // The built website (npm run build). A path that matches a file is served from here.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Release downloads always go to the Worker, never to a static file.
+    "run_worker_first": ["/download/*"]
+  },
+  // Release files, public at /download/<file>. Keep nothing else in this bucket.
+  "r2_buckets": [{ "binding": "RELEASES", "bucket_name": "gantry-releases" }],
+  // The site promises no tracking: no request logs, no Wrangler usage metrics.
+  "observability": { "enabled": false },
+  "send_metrics": false
+}

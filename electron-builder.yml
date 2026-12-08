@@ -1,0 +1,66 @@
+appId: com.gantry.launcher
+productName: Gantry
+copyright: Copyright © 2026 Gaurav
+directories:
+  buildResources: build
+  output: dist
+files:
+  - out/**/*
+  # The main bundle resolves window/tray icons to <app>/resources/*, so they must ship.
+  - resources/**/*
+  - node_modules/**/*
+  - package.json
+asar: true
+npmRebuild: false
+win:
+  executableName: Gantry
+  icon: build/icon.ico
+  target:
+    - portable
+  # Licence texts that must travel with the app. They land next to Gantry.exe, beside Electron's
+  # own LICENSE.electron.txt. THIRD-PARTY-NOTICES.txt is written by `npm run notices`.
+  extraFiles:
+    - from: LICENSE
+      to: LICENSE.gantry.txt
+    - from: build/THIRD-PARTY-NOTICES.txt
+      to: THIRD-PARTY-NOTICES.txt
+portable:
+  artifactName: Gantry-${version}-portable.exe
+
+# macOS: one universal disk image that runs on Apple silicon and Intel Macs. Build it on a Mac with
+# `npm run dist:mac`, or with the GitHub Actions workflow; scripts/build-mac.mjs picks the signing.
+mac:
+  icon: build/icon.icns
+  category: public.app-category.developer-tools
+  target:
+    - target: dmg
+      arch: universal
+  # A menu-bar app, as Gantry is a tray app on Windows: no Dock icon and no app-switcher entry.
+  extendInfo:
+    LSUIElement: true
+  # The same licence texts, inside Gantry.app/Contents/Resources (loose files directly in Contents
+  # would break the code signature).
+  extraResources:
+    - from: LICENSE
+      to: LICENSE.gantry.txt
+    - from: build/THIRD-PARTY-NOTICES.txt
+      to: THIRD-PARTY-NOTICES.txt
+dmg:
+  artifactName: Gantry-${version}-mac-${arch}.${ext}
+
+# Microsoft Store package. `npm run dist:store` fills identityName, publisher and
+# publisherDisplayName from store/identity.json (copied from Partner Center).
+# Tile and logo art is generated into build/appx by `npm run icons`.
+appx:
+  artifactName: Gantry-${version}-store-${arch}.${ext}
+  applicationId: Gantry
+  displayName: Gantry
+  backgroundColor: "#14150f"
+  languages:
+    - en-US
+  minVersion: 10.0.17763.0
+  maxVersionTested: 10.0.26100.0
+  showNameOnTiles: false
+  # Declares a startup task (disabled by default) so Windows lists Gantry under
+  # Settings > Apps > Startup. The user, not the app, switches it on.
+  customExtensionsPath: store/appx-extensions.xml
