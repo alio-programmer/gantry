@@ -78,14 +78,14 @@ Explicitly out of scope for this version:
 - **Name: Gantry** (replaces the working title "Starter"). A gantry carries signals and boards over many tracks at once; Gantry carries the state of many servers over one machine. The Microsoft Store search showed no app with that exact name when this was decided; the name is only secured once reserved in Partner Center (see `store/SUBMISSION.md`). The in-app name and the Store listing name can differ if it is taken.
 - **Mark: a squared G cut like a split-flap departure-board character, with the crossbar as the lit amber lamp.** Chosen over a cantilever-arm mark (reads as a gallows) and a gate mark (reads as a torii). See DESIGN.md.
 - **Storage: dual backend**, so the downloadable builds (portable and Store) work on a machine with no database server while the existing MongoDB workflow is untouched. The portable build moved to the local file on 2026-11-28, before the first website release, because it could not add a project on a PC without MongoDB.
-- **macOS build added 2026-12-08** as the same Electron app, not a separate one. It ships as one universal `.dmg`, signed ad hoc until there is an Apple Developer ID, so each person approves it once in System Settings. It cannot be built on Windows.
+- **macOS build added 2026-12-08** as the same Electron app, not a separate one. It ships as one universal `.dmg`, signed ad hoc until there is an Apple Developer ID, so each person approves it once in System Settings. It cannot be built on Windows: GitHub Actions builds it in the public repository `alio-programmer/gantry`, on an Intel Mac runner, because Apple-silicon runners twice failed to pick the job up on the first day.
 - Internal identifiers kept for compatibility: the MongoDB database name `starter`, the `STARTER_*` environment variables (`GANTRY_*` takes precedence), and the `[starter]` marker in log files.
 
 ## Open decisions
 
 - Store listing name if "Gantry" is unavailable in Partner Center.
 - Whether to add an Arm64 package after the first Store release.
-- Where the Mac app is built (a GitHub repository running the Actions workflow, or a Mac), and whether to pay for an Apple Developer ID ($99 a year) to sign and notarize it.
+- Whether to pay for an Apple Developer ID ($99 a year) to sign and notarize the Mac app.
 - Version number for the first public release (currently 0.1.0).
 
 ## Brand Commitments
