@@ -21,7 +21,9 @@ permissions:
 
 jobs:
   mac:
-    runs-on: macos-latest
+    # An Intel Mac: twice in December 2026 no Apple-silicon runner (macos-latest) picked the job up
+    # within GitHub's 15-minute limit. The universal disk image comes out the same on either.
+    runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v5
